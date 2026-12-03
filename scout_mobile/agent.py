@@ -5,6 +5,7 @@ The observe → choose → re-observe → act loop itself is the engine pipeline
 from __future__ import annotations
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
+import copy
 from datetime import date,datetime,timezone
 import json
 import os
@@ -16,6 +17,7 @@ from .config import ROOT,getenv
 from .device import AndroidDevice, DeviceError, Element, Screen
 from .model import ModelError, choose, field_text
 from .checkpoints import validate_checkpoints, evaluate as evaluate_checkpoints
+from .l10n import has_keys as has_l10n_keys
 from .skill_import import run_note
 from .starting_conditions import validate_account_username, validate_starting_conditions, check_starting_conditions
 from .execution_contract import check_support, validate_authorizations, fingerprint
@@ -78,6 +80,9 @@ class Agent:
         else:
             raise ValueError('SCOUT_ANDROID_DRIVER must be adb or appium.')
         self.history:list[dict[str,Any]]=[]
+        # Lokalise keys resolve to the app's language once the screen shows it (engine/nodes/localize.py).
+        self.l10n_source=copy.deepcopy(config.test_case) if has_l10n_keys(config.test_case) else None
+        self.app_language:str|None=None
         self.checkpoints=validate_checkpoints(config.test_case.get('checkpoints', []))
         self.starting_conditions=validate_starting_conditions(config.test_case.get('starting_conditions'))
         self.starting_condition_results=[]
@@ -360,7 +365,7 @@ class Agent:
         if self.verified_account:reason+=f" Verified account: {self.verified_account['username']} (from {self.verified_account['source']})."
         if status!='Passed':reason+=f' Reason code: {reason_code}.'
         device_info=self.capture_device_info()
-        result={'suite':self.redact(str(case.get('suite','Prompt runs'))),'ticket_key':self.redact(str(case.get('ticket_key',''))),'preconditions':self.redact(str(case.get('preconditions',''))),'starting_conditions':self.redact_object(self.starting_conditions),'starting_condition_results':self.redact_object(self.starting_condition_results),'checkpoints':self.checkpoints,'checkpoint_results':list(self.checkpoint_verdicts.values()),'schema_version':1,'source':'Scout iOS runner' if self.platform=='iOS' else 'Scout Android runner','case_id':case.get('id'),'revision':case.get('revision'),'project':self.redact(str(case.get('project','General'))),'case_title':self.redact(str(case.get('title',''))),'goal':self.redact(str(case.get('goal',''))),'case_steps':self.redact(str(case.get('steps',''))),'expected_result':self.redact(str(case.get('expected',''))),'package':self.config.package,'platform':self.platform,'device':self.config.serial,'build':device_info.get('app_version','unknown'),'device_info':device_info,'app_logs':self.capture_app_logs(),'status':status,'notes':self.redact(reason),'expected_text':self.redact(self.config.expected_text),'observed_text':self.redact(screen.text) if screen else '','verification':self.redact_object(self.verification),'elapsed_ms':self.elapsed_ms(),'steps':self.history,'created':datetime.now(timezone.utc).isoformat(),'credential_values_recorded':False,'reason_code':reason_code,'verified_account':self.verified_account}
+        result={'suite':self.redact(str(case.get('suite','Prompt runs'))),'ticket_key':self.redact(str(case.get('ticket_key',''))),'preconditions':self.redact(str(case.get('preconditions',''))),'starting_conditions':self.redact_object(self.starting_conditions),'starting_condition_results':self.redact_object(self.starting_condition_results),'checkpoints':self.checkpoints,'checkpoint_results':list(self.checkpoint_verdicts.values()),'schema_version':1,'source':'Scout iOS runner' if self.platform=='iOS' else 'Scout Android runner','case_id':case.get('id'),'revision':case.get('revision'),'project':self.redact(str(case.get('project','General'))),'case_title':self.redact(str(case.get('title',''))),'goal':self.redact(str(case.get('goal',''))),'case_steps':self.redact(str(case.get('steps',''))),'expected_result':self.redact(str(case.get('expected',''))),'package':self.config.package,'platform':self.platform,'device':self.config.serial,'build':device_info.get('app_version','unknown'),'device_info':device_info,'app_logs':self.capture_app_logs(),'status':status,'notes':self.redact(reason),'expected_text':self.redact(self.config.expected_text),'observed_text':self.redact(screen.text) if screen else '','verification':self.redact_object(self.verification),'elapsed_ms':self.elapsed_ms(),'steps':self.history,'created':datetime.now(timezone.utc).isoformat(),'credential_values_recorded':False,'reason_code':reason_code,'app_language':self.app_language,'verified_account':self.verified_account}
         if sandbox_report:
             result['sandbox']=sandbox_report
             result['sandbox_scenario']=self.sandbox_session.scenario

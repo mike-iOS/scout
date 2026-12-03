@@ -31,7 +31,7 @@
   {
     "title": "CA-5800 Live TV tab shows the TOP 5 hot lives ranking",
     "goal": "Verify the {{tv_show_live_tv_show}} tab on Home shows the TOP 5 ranking with the {{tv_show_hot_now}} and {{tv_show_last_week}} chips.",
-    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down to the TOP 5 section if it is not visible",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down to the TOP 5 section if it is not visible\nTap the {{tv_show_hot_now}} chip if it is not already selected",
     "expected": "The TOP 5 {{tv_show_hot_now_title}} section is shown with {{tv_show_hot_now}} selected and a {{tv_show_last_week}} chip, followed by the ranked lives or the {{tv_show_hot_now_empty_title}} empty state.",
     "checkpoints": [
       {

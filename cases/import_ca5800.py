@@ -6,14 +6,13 @@ from pathlib import Path
 
 from scout_mobile import mcp_server as m
 
-sys.path.insert(0, str(Path(__file__).parent))
-from l10n import expand_case  # noqa: E402
 
 WORKSPACE = "947f364f-c309-44b2-806b-70f483be3c64"
 NAMESPACE = uuid.UUID("5c0b7e9e-0c2f-4f4e-9d1a-ca5800000000")
 
 IDS = {c["title"]: (c["id"], c["revision"]) for c in m.list_test_cases(WORKSPACE)["items"]}
-cases = [expand_case(case) for case in json.loads((Path(__file__).parent / "ca-5800-ios.json").read_text())]
+# Lokalise keys ({{key}}) stay as written; Scout resolves them to the app language at run time (scout_mobile/l10n.py).
+cases = json.loads((Path(__file__).parent / "ca-5800-ios.json").read_text())
 items = []
 for case in cases:
     items.append({

@@ -1,6 +1,7 @@
 """Built-in pipeline nodes, in default execution order."""
 from __future__ import annotations
 from ..node import Node
+from .localize import ResolveLocalization, LateLocalization
 from .setup import AcquireDeviceLease, CheckAccountRole, StartSandbox, CheckAppInstalled, PrepareLifecycle, LaunchApp, CheckStartingConditions, InitialCheckpoints, InitialEmulatorGuard, DeterministicExecution, VerificationOnly, ComposeGoal
 from .guards import StopRequest, TimeLimit, ObserveForeground, CredentialPrompt, AppBoundary, DateGate, CycleDetector, TutorialGuard, TutorialGesture, AuthorizeGesture, IOSAlertGuard, ConsentGuard, ConsequentialControlGuard, RepeatGuard, EmulatorGuard
 from .decide import JevDecision, RecordDecision, Done, Blocked
@@ -9,10 +10,10 @@ from .teardown import DrainEvidence, RestoreLifecycle, SaveExecutionEvidence, St
 
 DEFAULT_NODES:tuple[type[Node],...]=(
     # setup
-    AcquireDeviceLease, CheckAccountRole, StartSandbox, CheckAppInstalled, PrepareLifecycle, LaunchApp, CheckStartingConditions,
+    AcquireDeviceLease, CheckAccountRole, StartSandbox, CheckAppInstalled, PrepareLifecycle, LaunchApp, ResolveLocalization, CheckStartingConditions,
     InitialCheckpoints, InitialEmulatorGuard, DeterministicExecution, VerificationOnly, ComposeGoal,
     # step: perceive and guard, decide, guard the decision, act, settle, verify
-    StopRequest, TimeLimit, ObserveForeground, CredentialPrompt, AppBoundary, DateGate, CycleDetector, TutorialGuard,
+    StopRequest, TimeLimit, ObserveForeground, CredentialPrompt, AppBoundary, DateGate, CycleDetector, TutorialGuard, LateLocalization,
     JevDecision, TutorialGesture, AuthorizeGesture, RecordDecision, Done, Blocked,
     IOSAlertGuard, ConsentGuard, ConsequentialControlGuard, RepeatGuard,
     EvidenceBarrier, GroundTarget, FocusField, ResolveText, PerformAction, Settle, StepCheckpoints, ReportProgress, EmulatorGuard,
