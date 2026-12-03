@@ -136,7 +136,8 @@
         "required": false,
         "method": "classification"
       }
-    ]
+    ],
+    "preconditions": "UAT build from release/1.21.0 installed; test account signed in; any app language; the account has at least one script draft."
   },
   {
     "title": "CA-5800 Drafts dashboard Script chip disabled without script drafts",
@@ -160,7 +161,8 @@
         "method": "control_state",
         "state": "checked"
       }
-    ]
+    ],
+    "preconditions": "UAT build from release/1.21.0 installed; test account signed in; any app language; the account has drafts but no script draft."
   },
   {
     "title": "CA-5800 Drafts dashboard edit mode select all, no delete",
