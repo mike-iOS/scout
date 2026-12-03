@@ -341,12 +341,15 @@ class AppiumIOSDevice(AppiumAndroidDevice):
                 if label == value and not re.fullmatch(r'(?:enter (?:your )?)?(?:e-?mail(?: address)?|username|user name|password|search|message|comment)', label, re.I):label = '<editable field>'
                 if identifier == value:identifier = ''
             if password:label = '<credential field>'
-            checkable = kind in {'XCUIElementTypeSwitch', 'XCUIElementTypeCheckBox', 'XCUIElementTypeRadioButton'}
+            toggle = kind in {'XCUIElementTypeSwitch', 'XCUIElementTypeCheckBox', 'XCUIElementTypeRadioButton'}
+            # A selected button (a filter chip or tab with the .selected trait) reads as checked, so selecting it changes the screen.
+            selected = not toggle and (node.get('selected') == 'true' or 'Selected' in node.get('traits', '').split(', '))
+            checkable = toggle or selected
             role = 'textbox' if editable else 'picker' if kind == 'XCUIElementTypePickerWheel' else 'slider' if kind == 'XCUIElementTypeSlider' else 'button'
             operations = () if not enabled else ('TYPE_TEXT',) if editable else ('SET_VALUE',) if role in {'picker', 'slider'} else ('TAP',)
             elements.append(Element(str(len(elements)+1), role, label or kind.removeprefix('XCUIElementType'), identifier, kind,
                                     value, (x, y, x+w, y+h), operations, editable, password,
-                                    node.get('focused') == 'true', value == '1' if checkable else False, checkable, enabled))
+                                    node.get('focused') == 'true', value == '1' if toggle else selected, checkable, enabled))
             if len(elements) >= 100:break
         fingerprint = hashlib.sha256(json.dumps([texts, [(e.signature, e.value) for e in elements]], ensure_ascii=False).encode()).hexdigest()[:20]
         return Screen(raw, elements, '\n'.join(texts), fingerprint, width, height)

@@ -1,0 +1,201 @@
+[
+  {
+    "title": "CA-5800 Home header has no Preferences icon",
+    "goal": "Verify the Home header shows the {{home_tab_short_videos}} and {{tv_show_live_tv_show}} tabs and no longer shows the Preferences icon.",
+    "steps": "Open the app on Home\nLook at the header above the feed",
+    "expected": "The header shows the {{home_tab_short_videos}} and {{tv_show_live_tv_show}} tabs, the {{search}} button and the ticket balance. There is no Preferences (settings sliders) button.",
+    "checkpoints": [
+      {
+        "id": "home_tabs",
+        "expected": "{{tv_show_live_tv_show}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "search_button",
+        "expected": "{{search}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_preferences",
+        "expected": "ic_home_feed_sort_filter",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-5800 Live TV tab shows the TOP 5 hot lives ranking",
+    "goal": "Verify the {{tv_show_live_tv_show}} tab on Home shows the TOP 5 ranking with the {{tv_show_hot_now}} and {{tv_show_last_week}} chips.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down to the TOP 5 section if it is not visible",
+    "expected": "The TOP 5 {{tv_show_hot_now_title}} section is shown with {{tv_show_hot_now}} selected and a {{tv_show_last_week}} chip, followed by the ranked lives or the {{tv_show_hot_now_empty_title}} empty state.",
+    "checkpoints": [
+      {
+        "id": "ranking_title",
+        "expected": "{{tv_show_hot_now_title}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "last_week_chip",
+        "expected": "{{tv_show_last_week}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "ranking_content",
+        "expected": "{{tv_show_hot_now_empty_title}}|{{tv_show_live_badge}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_matches"
+      }
+    ]
+  },
+  {
+    "title": "CA-5800 Live TV ranking switches to Last week",
+    "goal": "Verify tapping {{tv_show_last_week}} in the TOP 5 section shows last week's ranking.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down to the TOP 5 section if it is not visible\nTap the {{tv_show_last_week}} chip",
+    "expected": "The section shows {{tv_show_last_week_title}} with a ranked list, or the empty state {{tv_show_last_week_empty_title}}.",
+    "checkpoints": [
+      {
+        "id": "last_week_selected",
+        "expected": "{{tv_show_last_week_title}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-5800 Create Live TV Show opens the drafts dashboard",
+    "goal": "Verify the {{tv_show_tab_title}} page under {{create}} is the drafts dashboard with filters.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen",
+    "expected": "The page shows {{tv_show_your_drafts}} with the {{idol_schedule_all}}, {{account_tab_video}} and {{tv_show_script}} filters and an {{edit}} button, followed by the drafts list or the {{tv_show_entry_no_drafts}} empty state. There is no {{tv_show_hot_now_title}} block and no intro card.",
+    "checkpoints": [
+      {
+        "id": "drafts_title",
+        "expected": "{{tv_show_your_drafts}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "drafts_or_empty",
+        "expected": "{{tv_show_script}}|{{tv_show_entry_no_drafts}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_matches"
+      },
+      {
+        "id": "no_hot_lives_block",
+        "expected": "{{tv_show_hot_now_title}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      },
+      {
+        "id": "dashboard_layout",
+        "expected": "A {{tv_show_tab_title}} drafts dashboard with {{idol_schedule_all}} / {{account_tab_video}} / {{tv_show_script}} filter chips and draft rows, or the {{tv_show_entry_no_drafts}} empty state when there are no drafts.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-5800 Drafts dashboard Script filter",
+    "goal": "Verify the {{tv_show_script}} filter on the drafts dashboard selects and filters to script drafts. Needs an account with at least one script draft.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nTap the {{tv_show_script}} filter chip (accessibility id button_script) once and finish. Never tap it a second time",
+    "expected": "The {{tv_show_script}} chip is selected and only rows tagged {{tv_show_tag_script}} are listed.",
+    "checkpoints": [
+      {
+        "id": "script_chip",
+        "expected": "{{tv_show_script}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "script_chip_selected",
+        "expected": "button_script",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      },
+      {
+        "id": "script_filter_result",
+        "expected": "The {{tv_show_script}} chip is selected and every visible draft row is tagged {{tv_show_tag_script}}.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-5800 Drafts dashboard Script chip disabled without script drafts",
+    "goal": "Verify the {{tv_show_script}} filter chip is disabled when the account has drafts but no script drafts.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nWait until the filter chips show, then finish without tapping anything",
+    "expected": "The {{tv_show_script}} chip (button_script) shows 0 and is disabled; {{idol_schedule_all}} (button_all) is selected.",
+    "checkpoints": [
+      {
+        "id": "script_chip_disabled",
+        "expected": "button_script",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "disabled"
+      },
+      {
+        "id": "all_chip_selected",
+        "expected": "button_all",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  },
+  {
+    "title": "CA-5800 Drafts dashboard edit mode select all, no delete",
+    "goal": "Verify edit mode on the drafts dashboard lets the user select drafts, without deleting anything.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nTap {{edit}}\nTap {{tv_show_select_all}}\nStop here. Never tap {{delete}} and never confirm any deletion.",
+    "expected": "Edit mode shows a checkbox on each draft, {{tv_show_select_all}} changes to {{tv_show_deselect_all}}, and the bottom bar shows a {{delete}} button with the selected count. Nothing is deleted.",
+    "checkpoints": [
+      {
+        "id": "deselect_all",
+        "expected": "{{tv_show_deselect_all}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "delete_count",
+        "expected": "{{delete}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_confirm_one",
+        "expected": "{{tv_show_delete_one_draft}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      },
+      {
+        "id": "no_confirm_many",
+        "expected": "{{tv_show_delete_n_drafts}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  }
+]

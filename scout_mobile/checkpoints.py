@@ -19,8 +19,10 @@ TEXT_METHODS = {'text_present', 'text_absent', 'text_matches'}
 from .validation import compile_pattern, text_matches  # re-exported; the rule lives in contracts
 
 def control_state(elements, label, state):
-    """True or False for the one control with this exact label; None when it is missing or ambiguous."""
-    found = [item for item in elements if str(item.get('label', '')).casefold() == label.casefold()]
+    """True or False for the one control with this exact label or accessibility id; None when missing or ambiguous."""
+    wanted = label.casefold()
+    found = [item for item in elements
+             if wanted in (str(item.get('label', '')).casefold(), str(item.get('resource_id', '')).casefold())]
     if len(found) != 1:
         return None
     if state in {'enabled', 'disabled'}:
