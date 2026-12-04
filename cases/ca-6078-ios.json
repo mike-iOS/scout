@@ -1,0 +1,27 @@
+[
+  {
+    "title": "CA-6078 Drafts filter switch to Video clears the selection",
+    "goal": "Verify that after Select all on the {{idol_schedule_all}} filter, switching to {{account_tab_video}} leaves no draft selected.",
+    "steps": "Open the app on Home\nTap the (+) create tab (accessibility id button_tab_create)\nOpen the Live TV show drafts page if it is not already shown\nTap {{edit}}\nTap {{tv_show_select_all}} once\nTap the {{account_tab_video}} chip (accessibility id button_video) once and finish",
+    "expected": "The {{account_tab_video}} chip is selected, the edit bar shows {{tv_show_select_all}} (not {{tv_show_deselect_all}}), no draft row shows a check mark, and Delete shows no count.",
+    "preconditions": "UAT; the account is signed in and has at least one video draft and one script draft on the Live TV show drafts page.",
+    "checkpoints": [
+      {"id": "video_chip_selected", "expected": "button_video", "scope": "final", "required": true, "method": "control_state", "state": "checked"},
+      {"id": "select_all_shown", "expected": "{{tv_show_select_all}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "no_deselect_all", "expected": "{{tv_show_deselect_all}}", "scope": "final", "required": true, "method": "text_absent"},
+      {"id": "no_row_checked", "expected": "In edit mode, every draft row shows an empty selection circle; none is checked, and the Delete pill has no number.", "scope": "final", "required": false, "method": "classification"}
+    ]
+  },
+  {
+    "title": "CA-6078 Drafts filter switch Video to Script clears the selection",
+    "goal": "Verify that switching from {{account_tab_video}} to {{tv_show_script}} in edit mode leaves no draft selected.",
+    "steps": "Open the app on Home\nTap the (+) create tab (accessibility id button_tab_create)\nOpen the Live TV show drafts page if it is not already shown\nTap {{edit}}\nTap the {{account_tab_video}} chip (accessibility id button_video) once\nTap {{tv_show_select_all}} once\nTap the {{tv_show_script}} chip (accessibility id button_script) once and finish",
+    "expected": "The {{tv_show_script}} chip is selected, the edit bar shows {{tv_show_select_all}}, and no draft is selected.",
+    "preconditions": "UAT; the account is signed in and has at least one video draft and one script draft on the Live TV show drafts page.",
+    "checkpoints": [
+      {"id": "script_chip_selected", "expected": "button_script", "scope": "final", "required": true, "method": "control_state", "state": "checked"},
+      {"id": "select_all_shown", "expected": "{{tv_show_select_all}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "no_deselect_all", "expected": "{{tv_show_deselect_all}}", "scope": "final", "required": true, "method": "text_absent"}
+    ]
+  }
+]
