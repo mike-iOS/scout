@@ -199,5 +199,53 @@
         "method": "text_absent"
       }
     ]
+  },
+  {
+    "title": "CA-5800 Replay starts with the controls hidden and a tap shows them",
+    "goal": "Verify the replay player opens playing with the UI off, and a tap on the video shows the tag, CC, close, pause, time and full-screen controls.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the large recorded show at the top (accessibility id button_top_show)\nWait about 5 seconds\nTap the middle of the video once and finish",
+    "expected": "A pause button (button_pause) shows in the middle of the video with the CC pill (button_cc), close (button_icon_x) and a time pill like 0:08 / 3:00. Below the video: the title, {{tv_show_dashboard_live_chat}} and {{tv_show_replay_comments_note}}; no comment input.",
+    "preconditions": "UAT; the account is signed in; the Live TV show tab's top card is a recorded show.",
+    "checkpoints": [
+      {
+        "id": "pause_button",
+        "expected": "button_pause",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      },
+      {
+        "id": "comments_note",
+        "expected": "{{tv_show_replay_comments_note}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "live_chat_title",
+        "expected": "{{tv_show_dashboard_live_chat}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-5800 Replay pause keeps the controls on screen",
+    "goal": "Verify that pausing the replay shows a play button and keeps the controls shown.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the large recorded show at the top (accessibility id button_top_show)\nWait about 5 seconds\nTap the middle of the video once\nTap the pause button (accessibility id button_pause) once\nWait 5 seconds and finish",
+    "expected": "The video is paused with the play button (button_play) in the middle; the controls are still shown after 5 seconds.",
+    "preconditions": "UAT; the account is signed in; the top card is a recorded show.",
+    "checkpoints": [
+      {
+        "id": "play_button",
+        "expected": "button_play",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      }
+    ]
   }
 ]
