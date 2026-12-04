@@ -1,0 +1,85 @@
+[
+  {
+    "title": "CA-6051 Replay CC opens the subtitle language sheet without the transcript",
+    "goal": "Verify the CC pill on a recorded show opens a {{tv_show_subtitle_language}} sheet with the on-video switch and language chips, and no transcript list.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the large recorded show at the top (accessibility id button_top_show)\nWait until the video plays, then tap the CC pill (accessibility id button_cc) once and finish",
+    "expected": "A sheet titled {{tv_show_subtitle_language}} opens with {{tv_show_show_subtitles_on_video}} and the language chips. There is no {{tv_show_transcript}} title and no list of transcript lines.",
+    "preconditions": "UAT; the account is signed in; the Live TV show tab's top card is a recorded show with subtitles.",
+    "checkpoints": [
+      {
+        "id": "sheet_title",
+        "expected": "{{tv_show_subtitle_language}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "subtitle_switch",
+        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_transcript_title",
+        "expected": "{{tv_show_transcript}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      },
+      {
+        "id": "no_transcript_list",
+        "expected": "The sheet shows only a switch row, language chips and a short note; there is no scrolling list of spoken lines with speaker names.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-6051 Replay subtitle is larger and centred on the video",
+    "goal": "Verify a recorded show's subtitle is centred on the video with the speaker name above it, or the language code when the line has no speaker.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the large recorded show at the top (accessibility id button_top_show)\nWait about 5 seconds until a subtitle line shows over the video, then finish",
+    "expected": "The player shows {{live_tv_recording_badge}}. Over the video's lower part, a subtitle block sits centred horizontally: a capitalised label (the speaker's name, or the language code such as EN when the line has no speaker), then the line in large white text, left-aligned inside the block. Never \"NAME · EN\".",
+    "preconditions": "UAT; the account is signed in; the top card is a recorded show with subtitles on.",
+    "checkpoints": [
+      {
+        "id": "recording_badge",
+        "expected": "{{live_tv_recording_badge}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "centred_subtitle",
+        "expected": "A subtitle block is centred horizontally over the video, with a capitalised label (a speaker name, or a language code like EN when there is no speaker, never both) above a large white line.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-6051 Live CC opens the subtitle language sheet without the transcript",
+    "goal": "Verify the CC pill on a live show opens the {{tv_show_subtitle_language}} sheet with no transcript list.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first show under {{tv_show_profile_live_now}}\nWait until the live player shows, then tap the CC pill (accessibility id button_cc) once and finish",
+    "expected": "A sheet titled {{tv_show_subtitle_language}} opens with {{tv_show_show_subtitles_on_video}}; no {{tv_show_transcript}}.",
+    "preconditions": "UAT; the account is signed in and can watch a live show without paying; at least one show is live.",
+    "checkpoints": [
+      {
+        "id": "sheet_title",
+        "expected": "{{tv_show_subtitle_language}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_transcript_title",
+        "expected": "{{tv_show_transcript}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  }
+]
