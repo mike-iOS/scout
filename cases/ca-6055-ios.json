@@ -1,0 +1,87 @@
+[
+  {
+    "title": "CA-6055 Hot now poster shows the show's 9:16 studio thumbnail",
+    "goal": "Verify a {{tv_show_hot_now_title}} poster draws the show's 9:16 studio picture (both hosts at the table) when App BE returns one, else the host's picture.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nIf the {{tv_show_hot_now}} chip (accessibility id button_hot_now) is not selected, tap it once\nAs soon as the TOP 5 {{tv_show_hot_now_title}} posters are visible, finish",
+    "expected": "The TOP 5 {{tv_show_hot_now_title}} section is shown. A poster of a show made after CA-6032 shows a studio scene with both hosts seated at a table, center-cropped, with the {{tv_show_live_badge}} pill and rank numeral over it; an older show's poster still shows the host's picture.",
+    "preconditions": "UAT; the account is signed in; Hot now has at least one live show made after CA-6032 shipped (items[].portraitThumbnailUrl set).",
+    "checkpoints": [
+      {
+        "id": "ranking_title",
+        "expected": "{{tv_show_hot_now_title}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "hot_now_selected",
+        "expected": "button_hot_now",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      },
+      {
+        "id": "live_badge",
+        "expected": "{{tv_show_live_badge}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "portrait_poster",
+        "expected": "At least one ranking poster shows a studio interior with two hosts seated at a table (the show's portrait thumbnail), not a single person's portrait, filling the poster without stretching.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-6055 Last week poster shows the show's 9:16 studio thumbnail",
+    "goal": "Verify a {{tv_show_last_week}} poster draws the show's 9:16 studio picture when App BE returns one.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the {{tv_show_last_week}} chip (accessibility id button_last_week) once and finish",
+    "expected": "The section shows the last week ranking. A poster of a show made after CA-6032 shows a studio scene with both hosts at a table; an older show's poster shows the host's picture.",
+    "preconditions": "UAT; the account is signed in; last week's ranking has at least one show made after CA-6032 shipped.",
+    "checkpoints": [
+      {
+        "id": "last_week_chip",
+        "expected": "{{tv_show_last_week}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "last_week_selected",
+        "expected": "button_last_week",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      },
+      {
+        "id": "portrait_poster",
+        "expected": "At least one ranking poster shows a studio interior with two hosts seated at a table, not a single person's portrait, filling the poster without stretching.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-6055 Ranked poster still opens the highlight sheet",
+    "goal": "Verify tapping a ranked poster that has a 9:16 thumbnail still opens the highlight sheet.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down until the TOP 5 posters are visible (do not tap the chips)\nTap the first ranked poster (accessibility id button_ranked_show_1) once; as soon as the highlight sheet shows its watch button, finish",
+    "expected": "The highlight sheet opens with its {{tv_show_watch_live}} or {{tv_show_watch_full_replay}} button.",
+    "preconditions": "UAT; the account is signed in; the first Hot now show has a portrait thumbnail.",
+    "checkpoints": [
+      {
+        "id": "watch_button",
+        "expected": "{{tv_show_watch_live}}|{{tv_show_watch_full_replay}}|{{tv_show_watch_replay}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_matches"
+      }
+    ]
+  }
+]
