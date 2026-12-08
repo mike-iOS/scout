@@ -1,0 +1,181 @@
+[
+  {
+    "title": "CA-6104 1. Owner menu offers Turn off commenting while comments are on",
+    "goal": "Verify the owner's option menu in video details shows the button_turn_off_commenting row when the video allows comments.",
+    "steps": "Open the app on Home\nTap the profile tab (accessibility id button_tab_profile)\nTap the video cell with accessibility id cell_video_2415 in the profile's video grid (scroll if needed)\nWait for the video details to show\nTap the option menu button at the top right (accessibility id button_icon_option_menu) once and finish",
+    "expected": "The menu is open and shows the button_turn_off_commenting row, not the button_turn_on_commenting row.",
+    "preconditions": "The signed-in account has at least one posted video, and its video 2415 has comments turned on.",
+    "checkpoints": [
+      {
+        "id": "turn_off_row",
+        "expected": "button_turn_off_commenting",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      },
+      {
+        "id": "other_rows",
+        "expected": "{{edit_caption}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "public",
+        "expected": "{{who_can_watch_everyone}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-6104 2. Turning commenting off flips the menu row to Turn on commenting",
+    "goal": "Verify that tapping the button_turn_off_commenting row saves the change and the menu then offers the button_turn_on_commenting row.",
+    "steps": "Open the app on Home\nTap the profile tab (accessibility id button_tab_profile)\nTap the video cell with accessibility id cell_video_2415 in the profile's video grid (scroll if needed)\nWait for the video details to show\nTap the option menu button at the top right (accessibility id button_icon_option_menu)\nTap \"Turn off commenting\" (accessibility id button_turn_off_commenting)\nWait for the menu to close\nTap the option menu button at the top right (accessibility id button_icon_option_menu) once and finish",
+    "expected": "The reopened menu shows the button_turn_on_commenting row.",
+    "preconditions": "The signed-in account's video 2415 has comments turned on (the previous case left it on).",
+    "checkpoints": [
+      {
+        "id": "turn_on_row",
+        "expected": "button_turn_on_commenting",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      }
+    ]
+  },
+  {
+    "title": "CA-6104 3. Comments off after reopening: the sheet shows the turned-off line and no composer",
+    "goal": "Verify that after leaving and reopening the video, comments stay off and the comment sheet replaces the composer with {{comment_turned_off}}.",
+    "steps": "Open the app on Home\nTap the profile tab (accessibility id button_tab_profile)\nTap the video cell with accessibility id cell_video_2415 in the profile's video grid (scroll if needed)\nWait for the video details to show\nTap the comment icon on the right-side rail (accessibility id button_comment)\nWait for the comment sheet to show and finish",
+    "expected": "The comment sheet shows {{comment_turned_off}} at the bottom and has no {{write_a_comment}} field.",
+    "preconditions": "The signed-in account's video 2415 has comments turned off (the previous case turned them off).",
+    "checkpoints": [
+      {
+        "id": "turned_off_line",
+        "expected": "{{comment_turned_off}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_composer",
+        "expected": "{{write_a_comment}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6104 4. Turning commenting back on restores the composer",
+    "goal": "Verify that the button_turn_on_commenting row turns comments back on and the comment sheet shows the {{write_a_comment}} field again.",
+    "steps": "Open the app on Home\nTap the profile tab (accessibility id button_tab_profile)\nTap the video cell with accessibility id cell_video_2415 in the profile's video grid (scroll if needed)\nWait for the video details to show\nTap the option menu button at the top right (accessibility id button_icon_option_menu)\nTap \"Turn on commenting\" (accessibility id button_turn_on_commenting)\nWait for the menu to close\nTap the comment icon on the right-side rail (accessibility id button_comment)\nWait for the comment sheet to show and finish",
+    "expected": "The comment sheet shows the {{write_a_comment}} field and no {{comment_turned_off}} line.",
+    "preconditions": "The signed-in account's video 2415 has comments turned off (the previous case left it off). This case restores it to on.",
+    "checkpoints": [
+      {
+        "id": "composer_back",
+        "expected": "{{write_a_comment}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_turned_off_line",
+        "expected": "{{comment_turned_off}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6104 V1. Viewer: comments off shows the turned-off line and no composer",
+    "goal": "Verify another account sees {{comment_turned_off}} and no composer on a video whose owner turned comments off.",
+    "steps": "Open the app on Home\nTap the \"Search\" button at the top right of the Home feed\nOn the search screen, tap the \"Search\" text field at the top and type \"roy\"\nIn the results, tap the account named \"roy\" to open its profile\nTap the first video in roy's video grid\nWait for the video details to show\nTap the comment icon on the right-side rail (accessibility id button_comment)\nWait for the comment sheet to show and finish",
+    "expected": "The comment sheet shows {{comment_turned_off}} and has no {{write_a_comment}} field.",
+    "preconditions": "Signed in as the second test account (not roy). roy's video 2415 has comments turned off (owner case 2 ran on the phone).",
+    "checkpoints": [
+      {
+        "id": "turned_off_line",
+        "expected": "{{comment_turned_off}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_composer",
+        "expected": "{{write_a_comment}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6104 V2. Viewer: comments on shows the composer, draft typed and left unsent",
+    "goal": "Verify another account gets the {{write_a_comment}} field while comments are on, and leave a draft in it for V3.",
+    "steps": "Open the app on Home\nTap the \"Search\" button at the top right of the Home feed\nOn the search screen, tap the \"Search\" text field at the top and type \"roy\"\nIn the results, tap the account named \"roy\" to open its profile\nTap the first video in roy's video grid\nWait for the video details to show\nTap the comment icon on the right-side rail (accessibility id button_comment)\nWait for the comment sheet to show\nTap the comment field (accessibility id textfield_comment)\nType \"Scout 5038 check\" and finish without sending",
+    "expected": "The comment field holds \"Scout 5038 check\" and no {{comment_turned_off}} line shows.",
+    "preconditions": "Signed in as the second test account (not roy). roy's video 2415 has comments turned on.",
+    "checkpoints": [
+      {
+        "id": "draft",
+        "expected": "Scout 5038 check",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_turned_off_line",
+        "expected": "{{comment_turned_off}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6104 V3. Viewer: a send refused with 5038 switches the open sheet to comments off",
+    "goal": "Verify that when the owner turned comments off while the sheet was open, Send gets 5038, the app re-reads the video and shows {{comment_turned_off}} with no composer.",
+    "steps": "Start on the open comment sheet left by V2, with \"Scout 5038 check\" in the field\nTap the send button (accessibility id button_send_comment) once\nWait 3 seconds and finish",
+    "expected": "The composer is gone and {{comment_turned_off}} shows; no new \"Scout 5038 check\" comment appears in the list.",
+    "preconditions": "Second test account on the comment sheet from V2 with the draft typed; after V2, roy turned comments off on that video from the phone (owner case 2). Run with --home '' so the sheet stays open.",
+    "checkpoints": [
+      {
+        "id": "turned_off_line",
+        "expected": "{{comment_turned_off}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_composer",
+        "expected": "{{write_a_comment}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6104 V0. Viewer setup: log in as the second test account",
+    "goal": "Log in with the test account so the viewer cases run signed in.",
+    "steps": "Open the app\nIf an onboarding or notification prompt shows, skip it or choose Don't Allow\nTap the profile tab (accessibility id button_tab_profile)\nTap Login\nEnter the test account email and continue\nEnter the test account password and log in\nWait for the app to finish signing in and finish",
+    "expected": "The app is signed in: the profile tab shows an account, not the Login button.",
+    "preconditions": "Simulator, app signed out. Run with --account 2.",
+    "checkpoints": [
+      {
+        "id": "signed_in",
+        "expected": "The app is signed in and shows an account profile or the Home feed; no login screen is on screen.",
+        "scope": "final",
+        "required": true,
+        "method": "classification"
+      }
+    ]
+  }
+]
