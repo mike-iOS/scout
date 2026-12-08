@@ -1,0 +1,164 @@
+[
+  {
+    "title": "CA-6076 Hot now empty state shows the icon and See last week's top",
+    "goal": "Verify an empty {{tv_show_hot_now}} ranking shows the empty state with the {{tv_show_see_last_week_top}} button.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down until the {{tv_show_hot_now_title}} section is visible\nTap the {{tv_show_hot_now}} chip (accessibility id button_hot_now) if it is not already selected, then finish",
+    "expected": "The {{tv_show_hot_now_empty_title}} empty state shows a TV icon, its body text and a {{tv_show_see_last_week_top}} button.",
+    "preconditions": "Nobody is live on UAT right now (Hot now is empty) and last week's ranking has at least one show.",
+    "checkpoints": [
+      {
+        "id": "empty_title",
+        "expected": "{{tv_show_hot_now_empty_title}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "see_last_week_button",
+        "expected": "{{tv_show_see_last_week_top}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "tv_icon",
+        "expected": "A small TV icon in a round tinted circle sits above the empty-state title.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-6076 See last week's top switches the ranking to Last week",
+    "goal": "Verify tapping {{tv_show_see_last_week_top}} selects the {{tv_show_last_week}} chip and shows last week's ranking.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down until the {{tv_show_hot_now_title}} section is visible\nTap the {{tv_show_hot_now}} chip (accessibility id button_hot_now) if it is not already selected\nTap the {{tv_show_see_last_week_top}} button (accessibility id button_see_last_weeks_top) once and finish",
+    "expected": "The {{tv_show_last_week}} chip is selected and the empty state is gone.",
+    "preconditions": "Nobody is live on UAT right now (Hot now is empty) and last week's ranking has at least one show.",
+    "checkpoints": [
+      {
+        "id": "last_week_selected",
+        "expected": "button_last_week",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      },
+      {
+        "id": "empty_gone",
+        "expected": "{{tv_show_hot_now_empty_title}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6076 Replay CC turns subtitles off and on",
+    "goal": "Verify the CC button on the replay is an on / off switch and does not open a sheet.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the top cover show (accessibility id button_top_show) to open its replay\nWait 2 seconds for the replay to play, then tap once in the middle of the video at the top of the screen so the controls appear (they hide again after 3 seconds), and right away tap the CC button (accessibility id button_cc) once and finish",
+    "expected": "Subtitles turn off: the CC button is not selected and no {{tv_show_subtitle_language}} sheet opens.",
+    "preconditions": "UAT's Live TV tab top cover is a recorded show (RECORDING) whose replay has subtitles.",
+    "checkpoints": [
+      {
+        "id": "cc_off",
+        "expected": "button_cc",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "unchecked"
+      },
+      {
+        "id": "no_sheet",
+        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6076 Replay more menu opens Subtitle language",
+    "goal": "Verify the ••• button on the replay opens a menu with {{tv_show_subtitle_language}}, which opens the language sheet.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the top cover show (accessibility id button_top_show) to open its replay\nWait 2 seconds for the replay to play, then tap once in the middle of the video at the top of the screen so the controls appear (they hide again after 3 seconds), and right away tap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} in the menu (accessibility id button_subtitle_language) once and finish",
+    "expected": "The {{tv_show_subtitle_language}} sheet is open with the {{tv_show_show_subtitles_on_video}} switch; the menu has no {{tv_show_transcript}} row (CA-6077 #13).",
+    "preconditions": "UAT's Live TV tab top cover is a recorded show (RECORDING) whose replay has subtitles.",
+    "checkpoints": [
+      {
+        "id": "sheet_title",
+        "expected": "{{tv_show_subtitle_language}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "sheet_switch",
+        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_transcript",
+        "expected": "{{tv_show_transcript}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6076 Live CC turns subtitles off",
+    "goal": "Verify the CC button on the live viewer is an on / off switch and does not open a sheet.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first show card in the {{tv_show_profile_live_now}} row to open the live viewer\nWait until the CC button (accessibility id button_cc) shows at the top right of the video\nTap the CC button (accessibility id button_cc) once and finish",
+    "expected": "Subtitles turn off: the CC button is not selected and no {{tv_show_subtitle_language}} sheet opens.",
+    "preconditions": "At least one show is live in the {{tv_show_profile_live_now}} row of the Live TV tab and it has subtitles.",
+    "checkpoints": [
+      {
+        "id": "cc_off",
+        "expected": "button_cc",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "unchecked"
+      },
+      {
+        "id": "no_sheet",
+        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6076 Live more menu opens Subtitle language",
+    "goal": "Verify the ••• button on the live viewer opens a menu with {{tv_show_subtitle_language}}, which opens the language sheet.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first show card in the {{tv_show_profile_live_now}} row to open the live viewer\nWait until the more button (accessibility id button_icon_more) shows at the top right of the video\nTap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} in the menu (accessibility id button_subtitle_language) once and finish",
+    "expected": "The {{tv_show_subtitle_language}} sheet is open with the {{tv_show_show_subtitles_on_video}} switch; the menu has no {{tv_show_transcript}} row (CA-6077 #13).",
+    "preconditions": "At least one show is live in the {{tv_show_profile_live_now}} row of the Live TV tab and it has subtitles.",
+    "checkpoints": [
+      {
+        "id": "sheet_title",
+        "expected": "{{tv_show_subtitle_language}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "sheet_switch",
+        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_transcript",
+        "expected": "{{tv_show_transcript}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  }
+]
