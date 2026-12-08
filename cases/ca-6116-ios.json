@@ -1,0 +1,25 @@
+[
+  {
+    "title": "CA-6116 Leave from the dashboard opened in Create returns to Home",
+    "goal": "Verify that {{livestream_leave}} on the host dashboard opened from the Create modal closes the modal and lands on Home while the show keeps running.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab (accessibility id button_tab_create)\nOn the Live TV show page, tap {{tv_show_entry_return}} on the {{tv_show_youre_live}} row\nWait for the host dashboard to show\nTap {{livestream_leave}} at the top left once and finish",
+    "expected": "The Create modal is gone, Home is showing, and the host dashboard is closed.",
+    "preconditions": "The signed-in account has a Live TV show on air (do not create one: that spends tickets).",
+    "checkpoints": [
+      {"id": "dashboard_closed", "expected": "{{livestream_leave}}", "scope": "final", "required": true, "method": "text_absent"},
+      {"id": "home_tab", "expected": "button_tab_home", "scope": "final", "required": true, "method": "control_state", "state": "checked"},
+      {"id": "home_feed", "expected": "The Home feed is showing with the tab bar at the bottom; no dark host dashboard is on screen.", "scope": "final", "required": false, "method": "classification"}
+    ]
+  },
+  {
+    "title": "CA-6116 Leave from the dashboard opened from the Home bubble returns to Home",
+    "goal": "Verify the pushed dashboard (from the Home live bubble) still closes on {{livestream_leave}}.",
+    "steps": "Open the app on Home\nTap the round live bubble at the top left of the Home feed\nWait for the host dashboard to show\nTap {{livestream_leave}} at the top left once and finish",
+    "expected": "Home is showing and the host dashboard is closed.",
+    "preconditions": "The signed-in account has a Live TV show on air (do not create one: that spends tickets).",
+    "checkpoints": [
+      {"id": "dashboard_closed", "expected": "{{livestream_leave}}", "scope": "final", "required": true, "method": "text_absent"},
+      {"id": "home_tab", "expected": "button_tab_home", "scope": "final", "required": true, "method": "control_state", "state": "checked"}
+    ]
+  }
+]
