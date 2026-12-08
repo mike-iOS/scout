@@ -1,0 +1,88 @@
+[
+  {
+    "title": "CA-5902 1. Rejoined private room shows the chat field between Mute and End",
+    "goal": "Verify a native private room (callMode native_audio) shows the {{ask_anything}} field with the Mute and End buttons once the cast is on screen.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nWait 3 seconds for the Live TV tab to load, then tap the live show card with accessibility id button_show_card_live-3677 (the live \"Saving vs. Spending\" show); if the show screen does not open, tap it once more\nTap the private room bar (accessibility id button_join)\nWait up to 15 seconds for the cast's video to show (the screen stops saying Connecting) and finish",
+    "expected": "The private room shows the {{ask_anything}} field, the Mute button (button_mute) and the End button (button_end).",
+    "preconditions": "Show 3677 is live on UAT and the signed-in account already paid its private room (rejoin is free; the bar shows Join). AI BE CA-5905 is on UAT.",
+    "checkpoints": [
+      {
+        "id": "field",
+        "expected": "{{ask_anything}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "mute",
+        "expected": "button_mute",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      },
+      {
+        "id": "end",
+        "expected": "button_end",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      },
+      {
+        "id": "no_time_up",
+        "expected": "{{tv_show_private_room_time_up}}",
+        "scope": "final",
+        "required": false,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-5902 2. Typing in the private room swaps Mute and End for Send",
+    "goal": "Verify that while the viewer types, Mute and End give way to the field and its Send button.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nWait 3 seconds for the Live TV tab to load, then tap the live show card with accessibility id button_show_card_live-3677 (the live \"Saving vs. Spending\" show); if the show screen does not open, tap it once more\nTap the private room bar (accessibility id button_join)\nWait up to 15 seconds for the cast's video to show\nTap the {{ask_anything}} field (accessibility id textfield_ask_anything)\nType \"hello\" without sending and finish",
+    "expected": "The Send button (button_send) is enabled next to the field, and the Mute and End buttons are hidden.",
+    "preconditions": "Same as case 1.",
+    "checkpoints": [
+      {
+        "id": "send",
+        "expected": "button_send",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      },
+      {
+        "id": "keyboard_over_bar",
+        "expected": "The text field with 'hello' sits just above the keyboard, with a white round Send button on its right; no red End button and no microphone button are visible.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-5902 3. Rejoining shows the conversation so far",
+    "goal": "Verify that a rejoin (entryNumber 2+) loads the earlier turns of this show's room.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nWait 3 seconds for the Live TV tab to load, then tap the live show card with accessibility id button_show_card_live-3677 (the live \"Saving vs. Spending\" show); if the show screen does not open, tap it once more\nTap the private room bar (accessibility id button_join)\nWait up to 15 seconds for the cast's video to show, then 3 more seconds, and finish",
+    "expected": "Bubbles of earlier turns show above the caption, the viewer's labelled {{tv_show_you}} and the cast's with the host or guest name.",
+    "preconditions": "Same as case 1, and the account already talked or typed in this show's private room (the history is not empty).",
+    "checkpoints": [
+      {
+        "id": "history",
+        "expected": "Above the caption and the chat field, at least one chat bubble from an earlier turn is visible with a small name label above it.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      },
+      {
+        "id": "field",
+        "expected": "{{ask_anything}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  }
+]
