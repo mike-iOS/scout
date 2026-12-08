@@ -1667,7 +1667,7 @@ def export_project_report(workspace_id: str, project: str, ticket_key: str | Non
         return entry
     with ThreadPoolExecutor(6) as pool:
         entries = list(pool.map(load, items))
-    secrets = [getenv('SCOUT_TEST_EMAIL', ''), getenv('SCOUT_TEST_PASSWORD', '')]
+    secrets = [getenv(k, '') for k in ('SCOUT_TEST_EMAIL', 'SCOUT_TEST_PASSWORD', 'SCOUT_TEST_EMAIL_2', 'SCOUT_TEST_PASSWORD_2')]
     title = ' · '.join(part for part in (project, ticket_key, suite) if part) + ' test report'
     output.parent.mkdir(parents=True, exist_ok=True)
     document = project_report.render(title, entries, secrets)

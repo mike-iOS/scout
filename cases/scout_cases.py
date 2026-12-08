@@ -1,7 +1,10 @@
 """Import and run one ticket's case file against the Twomi app, for the iOS implement flow (skill scout-test).
 
     uv run python cases/scout_cases.py import cases/ca-5800-ios.json --ticket CA-5800 --save
-    uv run python cases/scout_cases.py run --ticket CA-5800 --serial <udid> [--only "Script filter"]
+    uv run python cases/scout_cases.py run --ticket CA-5800 --serial <udid> [--only "Script filter"] [--account 2]
+
+`--account 2` signs the run in as the second test account (SCOUT_TEST_EMAIL_2 / SCOUT_TEST_PASSWORD_2 in .env), for the
+other role of a two-account case; run it on a second device (a simulator) while account 1 stays on the phone.
 
 A case file is a JSON list of cases whose text is written as Lokalise keys ({{key}}) and whose controls are named by
 accessibility id; Scout resolves the keys to the app's language at run time (scout_mobile/l10n.py, SCOUT_L10N_DIR).
@@ -89,7 +92,17 @@ def go_home(serial: str, home_id: str) -> None:
         driver.quit()
 
 
-def run_cases(ticket: str, serial: str, only: list[str], start_mode: str, max_steps: int, home_id: str) -> int:
+def account_credentials(account: int) -> tuple[str, str]:
+    """Account 1 is the .env default (empty here, the runner reads it); account 2 must be set in .env."""
+    if account == 1:return '', ''
+    email, password = getenv('SCOUT_TEST_EMAIL_2') or '', getenv('SCOUT_TEST_PASSWORD_2') or ''
+    if not email or not password:raise SystemExit('Set SCOUT_TEST_EMAIL_2 and SCOUT_TEST_PASSWORD_2 in .env for --account 2.')
+    return email, password
+
+
+def run_cases(ticket: str, serial: str, only: list[str], start_mode: str, max_steps: int, home_id: str,
+              account: int = 1) -> int:
+    test_email, test_password = account_credentials(account)
     cases = sorted((c for c in m.list_test_cases(WORKSPACE)['items'] if c['title'].startswith(ticket)), key=lambda c: c['title'])
     if only:cases = [c for c in cases if any(word in c['title'] for word in only)]
     if not cases:raise SystemExit(f'No saved case starts with {ticket}; import the case file first.')
@@ -97,7 +110,8 @@ def run_cases(ticket: str, serial: str, only: list[str], start_mode: str, max_st
     for case in cases:
         if home_id:go_home(serial, home_id)
         session = m.run_test_case(WORKSPACE, case['id'], serial, conditions_confirmed=True, start_mode=start_mode,
-                                  max_steps=max_steps, allow_consent=False)
+                                  max_steps=max_steps, allow_consent=False,
+                                  test_email=test_email, test_password=test_password)
         outcome = (_wait(session['session_id']).get('outcomes') or [{}])[0]
         if not outcome.get('run_id'):
             rows.append((case['title'], outcome.get('status') or 'No result', outcome.get('runner_error') or '', None, []))
@@ -129,9 +143,11 @@ def main() -> int:
     run.add_argument('--start-mode', choices=('current', 'relaunch'), default='current')
     run.add_argument('--max-steps', type=int, default=15)
     run.add_argument('--home', default='button_tab_home', help='accessibility id tapped before each case; empty to skip')
+    run.add_argument('--account', type=int, choices=(1, 2), default=1,
+                     help='test account to sign in with when a case reaches login; 2 = SCOUT_TEST_EMAIL_2 / _PASSWORD_2')
     args = parser.parse_args()
     if args.command == 'import':return import_cases(args.file, args.ticket, args.suite, args.release, args.save)
-    return run_cases(args.ticket, args.serial, args.only, args.start_mode, args.max_steps, args.home)
+    return run_cases(args.ticket, args.serial, args.only, args.start_mode, args.max_steps, args.home, args.account)
 
 
 if __name__ == '__main__':

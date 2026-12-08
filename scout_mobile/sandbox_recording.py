@@ -49,7 +49,7 @@ class CaptureOptions(Strict):
 
 def sanitize(value, extra_keys=()):
     """Scrub common keys/patterns before writing; return a type-preserving value."""
-    secrets = [getenv(k, '') for k in ('SCOUT_TEST_EMAIL', 'SCOUT_TEST_PASSWORD')]
+    secrets = [getenv(k, '') for k in ('SCOUT_TEST_EMAIL', 'SCOUT_TEST_PASSWORD', 'SCOUT_TEST_EMAIL_2', 'SCOUT_TEST_PASSWORD_2')]
     extras = {key.lower() for key in extra_keys}
     count = 0
 
@@ -106,7 +106,7 @@ def safe_path(path: str) -> bool:
     decoded = unquote(path)
     return (len(path) <= 500 and not EMAIL.search(decoded) and not TOKEN.search(decoded)
             and not AUTH_PATH.search(decoded)
-            and not any(getenv(k) and getenv(k) in decoded for k in ('SCOUT_TEST_EMAIL', 'SCOUT_TEST_PASSWORD')))
+            and not any(getenv(k) and getenv(k) in decoded for k in ('SCOUT_TEST_EMAIL', 'SCOUT_TEST_PASSWORD', 'SCOUT_TEST_EMAIL_2', 'SCOUT_TEST_PASSWORD_2')))
 
 
 def folder(recording_id: str) -> Path:

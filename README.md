@@ -40,7 +40,7 @@ when explicitly choosing the previous backend.
 
 1. Add a test case in the dashboard with its platform and app ID. Define observable required checkpoints; a literal visible-text assertion remains available as a legacy fallback.
 2. Export the case JSON from the Test cases table.
-3. Fill the local `.env` with `TYPESAFE_API_KEY`, `SCOUT_TEST_EMAIL`, and `SCOUT_TEST_PASSWORD` for a disposable UAT account. The text-model key is needed only for non-credential text fields.
+3. Fill the local `.env` with `TYPESAFE_API_KEY`, `SCOUT_TEST_EMAIL`, and `SCOUT_TEST_PASSWORD` for a disposable UAT account (and `SCOUT_TEST_EMAIL_2` / `SCOUT_TEST_PASSWORD_2` for a second account; `cases/scout_cases.py run --account 2` uses it). The text-model key is needed only for non-credential text fields.
 4. Run with an attached, authorized Android device. `--package` is the app under test; it can be omitted when the case has an app ID or `SCOUT_DEFAULT_PACKAGE` is set in `.env`:
 
 ```sh
