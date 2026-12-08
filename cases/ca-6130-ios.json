@@ -1,0 +1,25 @@
+[
+  {
+    "title": "CA-6130 Live TV section cards show the measured video length",
+    "goal": "Verify the recording cards in the CMS sections of the {{tv_show_live_tv_show}} tab show their real video length as a clock.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nScroll down once so the first CMS section row of show cards is visible, then finish",
+    "expected": "Each recording card's length badge shows a clock such as 4:10, not \"N min\".",
+    "preconditions": "UAT; at least one published show in a visible CMS section has a measured video length (durationMs not null).",
+    "checkpoints": [
+      {
+        "id": "clock_length",
+        "expected": "(^|[\\s,])\\d{1,2}:\\d{2}($|[\\s,])",
+        "scope": "during_run",
+        "required": true,
+        "method": "text_matches"
+      },
+      {
+        "id": "card_clock",
+        "expected": "The recording cards' length badges show minutes:seconds clocks, not values ending in 'min'.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  }
+]
