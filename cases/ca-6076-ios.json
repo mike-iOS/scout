@@ -81,7 +81,7 @@
     "title": "CA-6076 Replay more menu opens Subtitle language",
     "goal": "Verify the ••• button on the replay opens a menu with {{tv_show_subtitle_language}}, which opens the language sheet.",
     "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the top cover show (accessibility id button_top_show) to open its replay\nWait 2 seconds for the replay to play, then tap once in the middle of the video at the top of the screen so the controls appear (they hide again after 3 seconds), and right away tap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} in the menu (accessibility id button_subtitle_language) once and finish",
-    "expected": "The {{tv_show_subtitle_language}} sheet is open with the {{tv_show_show_subtitles_on_video}} switch; the menu has no {{tv_show_transcript}} row (CA-6077 #13).",
+    "expected": "The {{tv_show_subtitle_language}} sheet is open (CA-6162: a radio list with {{tv_show_subtitle_language_desc}}); the menu has no {{tv_show_transcript}} row (CA-6077 #13).",
     "preconditions": "UAT's Live TV tab top cover is a recorded show (RECORDING) whose replay has subtitles.",
     "checkpoints": [
       {
@@ -92,8 +92,8 @@
         "method": "text_present"
       },
       {
-        "id": "sheet_switch",
-        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "id": "sheet_description",
+        "expected": "{{tv_show_subtitle_language_desc}}",
         "scope": "final",
         "required": true,
         "method": "text_present"
@@ -135,7 +135,7 @@
     "title": "CA-6076 Live more menu opens Subtitle language",
     "goal": "Verify the ••• button on the live viewer opens a menu with {{tv_show_subtitle_language}}, which opens the language sheet.",
     "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first show card in the {{tv_show_profile_live_now}} row to open the live viewer\nWait until the more button (accessibility id button_icon_more) shows at the top right of the video\nTap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} in the menu (accessibility id button_subtitle_language) once and finish",
-    "expected": "The {{tv_show_subtitle_language}} sheet is open with the {{tv_show_show_subtitles_on_video}} switch; the menu has no {{tv_show_transcript}} row (CA-6077 #13).",
+    "expected": "The {{tv_show_subtitle_language}} sheet is open (CA-6162: a radio list with {{tv_show_subtitle_language_desc}}); the menu has no {{tv_show_transcript}} row (CA-6077 #13).",
     "preconditions": "At least one show is live in the {{tv_show_profile_live_now}} row of the Live TV tab and it has subtitles.",
     "checkpoints": [
       {
@@ -146,8 +146,8 @@
         "method": "text_present"
       },
       {
-        "id": "sheet_switch",
-        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "id": "sheet_description",
+        "expected": "{{tv_show_subtitle_language_desc}}",
         "scope": "final",
         "required": true,
         "method": "text_present"

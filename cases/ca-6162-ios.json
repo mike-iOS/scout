@@ -1,0 +1,93 @@
+[
+  {
+    "title": "CA-6162 Replay Subtitle language sheet is a radio list",
+    "goal": "Verify the {{tv_show_subtitle_language}} sheet on the replay shows the description and a radio list, with no on/off switch and no chips.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the top cover show (accessibility id button_top_show) to open its replay\nWait 2 seconds for the replay to play, then tap once in the middle of the video at the top of the screen so the controls appear (they hide again after 3 seconds), and right away tap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} in the menu (accessibility id button_subtitle_language) once and finish",
+    "expected": "The {{tv_show_subtitle_language}} sheet shows {{tv_show_subtitle_language_desc}} and one row per language, each with its native name, its code and a radio; the row of the language now on the CC button is selected. There is no {{tv_show_show_subtitles_on_video}} switch.",
+    "preconditions": "UAT's Live TV tab top cover is a recorded show (RECORDING) whose replay has English subtitles and at least one other language.",
+    "checkpoints": [
+      {
+        "id": "sheet_title",
+        "expected": "{{tv_show_subtitle_language}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "description",
+        "expected": "{{tv_show_subtitle_language_desc}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_switch",
+        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      },
+      {
+        "id": "radio_list",
+        "expected": "A dark bottom sheet lists languages vertically, one per row separated by thin lines; each row shows the language name, a grey two-letter code and a round radio on the right; one radio is filled teal with a white dot.",
+        "scope": "final",
+        "required": false,
+        "method": "classification"
+      }
+    ]
+  },
+  {
+    "title": "CA-6162 Replay picking a language moves the radio",
+    "goal": "Verify tapping another language row selects its radio and keeps the sheet open.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the top cover show (accessibility id button_top_show) to open its replay\nWait 2 seconds for the replay to play, then tap once in the middle of the video at the top of the screen so the controls appear (they hide again after 3 seconds), and right away tap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} in the menu (accessibility id button_subtitle_language)\nTap the 日本語 row (accessibility id button_subtitle_language_ja) once and finish",
+    "expected": "The 日本語 row is selected and the {{tv_show_subtitle_language}} sheet is still open.",
+    "preconditions": "App language is not Japanese. UAT's Live TV tab top cover is a recorded show (RECORDING) whose replay offers Japanese subtitles.",
+    "checkpoints": [
+      {
+        "id": "ja_selected",
+        "expected": "button_subtitle_language_ja",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      },
+      {
+        "id": "sheet_open",
+        "expected": "{{tv_show_subtitle_language_desc}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-6162 Live Subtitle language sheet is a radio list",
+    "goal": "Verify the {{tv_show_subtitle_language}} sheet on the live viewer shows the description and a radio list, with no on/off switch.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first show card in the {{tv_show_profile_live_now}} row to open the live viewer\nWait until the more button (accessibility id button_icon_more) shows at the top right of the video\nTap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} in the menu (accessibility id button_subtitle_language) once and finish",
+    "expected": "The {{tv_show_subtitle_language}} sheet shows {{tv_show_subtitle_language_desc}} and a radio list of languages; there is no {{tv_show_show_subtitles_on_video}} switch.",
+    "preconditions": "At least one show is live in the {{tv_show_profile_live_now}} row of the Live TV tab and it has subtitles.",
+    "checkpoints": [
+      {
+        "id": "sheet_title",
+        "expected": "{{tv_show_subtitle_language}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "description",
+        "expected": "{{tv_show_subtitle_language_desc}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_switch",
+        "expected": "{{tv_show_show_subtitles_on_video}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  }
+]
