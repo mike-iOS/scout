@@ -1,0 +1,22 @@
+[
+  {
+    "title": "CA-6208 1. Recording full screen hides its controls after 3 seconds",
+    "goal": "Verify the full-screen controls of a recording fade out on their own while it plays.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nWait 3 seconds for the Live TV tab to load, then tap the top recording card (accessibility id button_top_show)\nWait 3 seconds for the recording to play, then tap the middle of the video once so its controls show\nTap the full screen button (accessibility id button_icon_full_screen)\nWait 6 seconds without touching the screen and finish",
+    "expected": "The video fills the screen in landscape and the {{tv_show_exit_full_screen}} button, the {{recording}} tag and the timeline are no longer shown.",
+    "preconditions": "The Live TV tab on UAT lists at least one recording; the signed-in account can play it.",
+    "checkpoints": [
+      {"id": "exit_hidden", "expected": "{{tv_show_exit_full_screen}}", "scope": "final", "required": true, "method": "text_absent"}
+    ]
+  },
+  {
+    "title": "CA-6208 2. Recording full screen keeps its controls while paused",
+    "goal": "Verify a tap on the video brings the full-screen controls back and a paused recording keeps them.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nWait 3 seconds for the Live TV tab to load, then tap the top recording card (accessibility id button_top_show)\nWait 3 seconds for the recording to play, then tap the middle of the video once so its controls show\nTap the full screen button (accessibility id button_icon_full_screen)\nWait 5 seconds, then tap the middle of the video once so the controls show again\nAt once tap the small pause button at the left end of the timeline at the bottom\nWait 6 seconds without touching the screen and finish",
+    "expected": "The recording is paused and the {{tv_show_exit_full_screen}} button and the timeline are still shown.",
+    "preconditions": "Same as case 1.",
+    "checkpoints": [
+      {"id": "exit_shown", "expected": "{{tv_show_exit_full_screen}}", "scope": "final", "required": true, "method": "text_present"}
+    ]
+  }
+]
