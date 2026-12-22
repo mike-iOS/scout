@@ -1,0 +1,216 @@
+[
+ {
+  "title": "CA-5920 1. A submitted keyword shows in the Recent list",
+  "goal": "Verify a keyword searched with the keyboard is saved and listed under {{search_recent_title}} when the empty search box is focused.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nType scout history one\nTap Search on the keyboard\nWait for the result tabs to show\nTap {{cancel}} (accessibility id button_cancel)\nTap the search field (accessibility id textfield_search) once and finish",
+  "expected": "Under the search field the {{search_recent_title}} title and {{search_shows_see_all}} show, and the list has a row \"scout history one\".",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest).",
+  "checkpoints": [
+   {
+    "id": "recent_title",
+    "expected": "{{search_recent_title}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "see_all",
+    "expected": "button_see_all",
+    "scope": "final",
+    "required": true,
+    "method": "control_state",
+    "state": "enabled"
+   },
+   {
+    "id": "keyword_row",
+    "expected": "scout history one",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   }
+  ]
+ },
+ {
+  "title": "CA-5920 2. Typing hides the Recent list",
+  "goal": "Verify the Recent list is replaced by suggestions once the user types.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nWait for the {{search_recent_title}} list\nType twomi and finish",
+  "expected": "The {{search_recent_title}} title and the history rows are gone; suggestions for the typed text show instead.",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest). Its search history has the keyword \"scout history one\" (case 1 saved it).",
+  "checkpoints": [
+   {
+    "id": "recent_gone",
+    "expected": "{{search_recent_title}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_absent"
+   },
+   {
+    "id": "row_gone",
+    "expected": "scout history one",
+    "scope": "final",
+    "required": true,
+    "method": "text_absent"
+   }
+  ]
+ },
+ {
+  "title": "CA-5920 3. Tapping a keyword row runs that search",
+  "goal": "Verify tapping a keyword in the Recent list fills the search field and opens its results.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nTap the row \"scout history one\" in the {{search_recent_title}} list once and finish",
+  "expected": "The result tabs ({{for_you}}, {{tags}}) show for the query \"scout history one\"; the Recent list is gone.",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest). Its search history has the keyword \"scout history one\".",
+  "checkpoints": [
+   {
+    "id": "tabs",
+    "expected": "{{for_you}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "recent_gone",
+    "expected": "{{search_recent_title}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_absent"
+   }
+  ]
+ },
+ {
+  "title": "CA-5920 4. A #tag search is saved as a tag row",
+  "goal": "Verify a query starting with # is saved and listed with its # in the Recent list.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nType #scouttag\nTap Search on the keyboard\nWait for the results\nTap {{cancel}} (accessibility id button_cancel)\nTap the search field (accessibility id textfield_search) once and finish",
+  "expected": "The {{search_recent_title}} list has a row \"#scouttag\" above \"scout history one\".",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest).",
+  "checkpoints": [
+   {
+    "id": "tag_row",
+    "expected": "#scouttag",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "order",
+    "expected": "The row #scouttag is above the row scout history one",
+    "scope": "final",
+    "required": false,
+    "method": "classification"
+   }
+  ]
+ },
+ {
+  "title": "CA-5920 5. The same keyword with other case and spaces stays one row",
+  "goal": "Verify searching the same keyword again moves it to the top instead of adding a duplicate.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nType SCOUT  history ONE\nTap Search on the keyboard\nWait for the results\nTap {{cancel}} (accessibility id button_cancel)\nTap the search field (accessibility id textfield_search) once and finish",
+  "expected": "The {{search_recent_title}} list has exactly one row for this keyword, at the top, above \"#scouttag\".",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest). Its search history has \"scout history one\" and \"#scouttag\" (cases 1 and 4).",
+  "checkpoints": [
+   {
+    "id": "recent_title",
+    "expected": "{{search_recent_title}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "tag_row",
+    "expected": "#scouttag",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "single",
+    "expected": "Exactly one row reads scout history one (any letter case) and it is the first row of the list",
+    "scope": "final",
+    "required": false,
+    "method": "classification"
+   }
+  ]
+ },
+ {
+  "title": "CA-5920 6. An account opened from the results is saved",
+  "goal": "Verify tapping an account in the search results saves it and the Recent list shows it as an account row.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nType twomi\nWait for the suggestions\nTap the first account row in the suggestions\nWait for the profile to open\nTap back (accessibility id button_icon_back)\nTap {{cancel}} (accessibility id button_cancel)\nTap the search field (accessibility id textfield_search) once and finish",
+  "expected": "The first row of the {{search_recent_title}} list is the opened account: avatar, name and a line with its username and follower count.",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest). A search for \"twomi\" returns at least one account.",
+  "checkpoints": [
+   {
+    "id": "recent_title",
+    "expected": "{{search_recent_title}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "followers",
+    "expected": "{{followers}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "account_first",
+    "expected": "The first row of the Recent list is an account row with an avatar image and a followers line",
+    "scope": "final",
+    "required": false,
+    "method": "classification"
+   }
+  ]
+ },
+ {
+  "title": "CA-5920 7. See all opens Recent searches and back returns",
+  "goal": "Verify {{search_shows_see_all}} opens the {{search_recent_searches_title}} screen with {{search_recent_clear_all}}, without tapping it.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nTap {{search_shows_see_all}} (accessibility id button_see_all) once and finish",
+  "expected": "The {{search_recent_searches_title}} screen shows a back button, the {{search_recent_clear_all}} button and the saved rows. {{search_recent_clear_all}} is not tapped.",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest). Its search history is not empty.",
+  "checkpoints": [
+   {
+    "id": "title",
+    "expected": "{{search_recent_searches_title}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   },
+   {
+    "id": "clear_all",
+    "expected": "button_clear_all",
+    "scope": "final",
+    "required": true,
+    "method": "control_state",
+    "state": "enabled"
+   },
+   {
+    "id": "row",
+    "expected": "#scouttag",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   }
+  ]
+ },
+ {
+  "title": "CA-5920 8. X removes the row the cases created",
+  "goal": "Verify the X on a row removes that item and the rest of the list stays.",
+  "steps": "Open the app on Home\nTap the Search tab (accessibility id button_tab_search)\nTap the search field (accessibility id textfield_search)\nTap the X button on the row \"#scouttag\" (its accessibility label is Remove #scouttag from recent searches) once\nWait 2 seconds and finish",
+  "expected": "The row \"#scouttag\" is gone; the {{search_recent_title}} title and the other rows still show.",
+  "preconditions": "The app is signed in to an account with an avatar (not a guest). Its search history has \"#scouttag\" and at least one other item (cases 1 and 4).",
+  "checkpoints": [
+   {
+    "id": "tag_gone",
+    "expected": "#scouttag",
+    "scope": "final",
+    "required": true,
+    "method": "text_absent"
+   },
+   {
+    "id": "recent_title",
+    "expected": "{{search_recent_title}}",
+    "scope": "final",
+    "required": true,
+    "method": "text_present"
+   }
+  ]
+ }
+]
