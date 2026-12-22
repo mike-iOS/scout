@@ -1,0 +1,134 @@
+[
+  {
+    "title": "CA-5997 Dating topic shows the steps card and the ideas",
+    "goal": "Verify a Dating topic shows {{tv_show_dating_how_it_goes}} and the ideas block.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nIf the first-show intro shows, tap {{tv_show_intro_make_first_show}} (accessibility id button_make_my_first_show); otherwise tap the set up button (accessibility id button_set_up_tv_show)\nTap the Dating format card (accessibility id button_format_dating) once\nTap the footer button at the bottom right (accessibility id button_setup_next) to use the format\nTap the first topic in the list (accessibility id starting with cell_topic_)\nWait 1 second and finish",
+    "expected": "The card {{tv_show_dating_how_it_goes}} and the ideas block with {{tv_show_dating_use_these_ideas}} selected are on screen.",
+    "preconditions": "The account may start a new show. UAT returns the Dating format with ready-made topics. Never tap a button that makes the show or spends a ticket.",
+    "checkpoints": [
+      {
+        "id": "steps_card",
+        "expected": "{{tv_show_dating_how_it_goes}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "mode_user",
+        "expected": "{{tv_show_dating_use_these_ideas}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "mode_auto",
+        "expected": "{{tv_show_dating_let_twomi_pick}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "user_selected",
+        "expected": "button_use_these_ideas",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  },
+  {
+    "title": "CA-5997 How the show goes opens its details",
+    "goal": "Verify the steps card expands.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nIf the first-show intro shows, tap {{tv_show_intro_make_first_show}} (accessibility id button_make_my_first_show); otherwise tap the set up button (accessibility id button_set_up_tv_show)\nTap the Dating format card (accessibility id button_format_dating) once\nTap the footer button at the bottom right (accessibility id button_setup_next) to use the format\nTap the first topic in the list (accessibility id starting with cell_topic_)\nTap {{tv_show_dating_how_it_goes}} (accessibility id button_how_the_show_goes) once and finish",
+    "expected": "The five steps show a title and a description.",
+    "preconditions": "The account may start a new show. UAT returns the Dating format with ready-made topics. Never tap a button that makes the show or spends a ticket.",
+    "checkpoints": [
+      {
+        "id": "meet",
+        "expected": "{{tv_show_dating_how_meet_title}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "score",
+        "expected": "{{tv_show_dating_how_score_desc}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-5997 Let Twomi pick hides the ideas list",
+    "goal": "Verify the auto mode replaces the list with a note.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nIf the first-show intro shows, tap {{tv_show_intro_make_first_show}} (accessibility id button_make_my_first_show); otherwise tap the set up button (accessibility id button_set_up_tv_show)\nTap the Dating format card (accessibility id button_format_dating) once\nTap the footer button at the bottom right (accessibility id button_setup_next) to use the format\nTap the first topic in the list (accessibility id starting with cell_topic_)\nTap {{tv_show_dating_let_twomi_pick}} (accessibility id button_let_twomi_pick) once and finish",
+    "expected": "{{tv_show_dating_let_twomi_pick}} is selected, the note shows and the add button is gone.",
+    "preconditions": "The account may start a new show. UAT returns the Dating format with ready-made topics. Never tap a button that makes the show or spends a ticket.",
+    "checkpoints": [
+      {
+        "id": "auto_selected",
+        "expected": "button_let_twomi_pick",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      },
+      {
+        "id": "auto_count",
+        "expected": "{{tv_show_dating_auto}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_add",
+        "expected": "{{tv_show_dating_add_an_idea}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-5997 Own topic shows ideas once confirmed",
+    "goal": "Verify {{generate_video_use_this_idea}} confirms an own Dating topic without leaving the screen.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nIf the first-show intro shows, tap {{tv_show_intro_make_first_show}} (accessibility id button_make_my_first_show); otherwise tap the set up button (accessibility id button_set_up_tv_show)\nTap the Dating format card (accessibility id button_format_dating) once\nTap the footer button at the bottom right (accessibility id button_setup_next) to use the format\nTap {{tv_show_write_an_idea}} (accessibility id button_write_an_idea)\nType 'First dates' in the topic field (accessibility id textfield_own_topic)\nTap the use button (accessibility id button_use_this_idea) once and finish",
+    "expected": "The setup screen stays and shows {{tv_show_dating_how_it_goes}} and the ideas block.",
+    "preconditions": "The account may start a new show. UAT returns the Dating format with ready-made topics. Never tap a button that makes the show or spends a ticket.",
+    "checkpoints": [
+      {
+        "id": "steps_card",
+        "expected": "{{tv_show_dating_how_it_goes}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "modes",
+        "expected": "{{tv_show_dating_let_twomi_pick}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-5997 Studio has three seats",
+    "goal": "Verify the studio step has a host and two partners.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab in the bottom bar (accessibility id button_tab_create)\nSelect the {{tv_show_tab_title}} page at the top of the {{create}} screen\nIf the first-show intro shows, tap {{tv_show_intro_make_first_show}} (accessibility id button_make_my_first_show); otherwise tap the set up button (accessibility id button_set_up_tv_show)\nTap the Dating format card (accessibility id button_format_dating) once\nTap the footer button at the bottom right (accessibility id button_setup_next) to use the format\nTap the first topic in the list (accessibility id starting with cell_topic_)\nTap the footer button {{tv_show_next_studio_and_cast}} (accessibility id button_setup_next); if the show name is empty, first type 'Test couple' in the show name field (accessibility id textfield_show_name)\nWait until the studio loads, then tap the third seat tab (accessibility id button_seat_tab_3) once and finish. Never tap the button that makes the show",
+    "expected": "Three seat tabs show and the third is selected.",
+    "preconditions": "The account may start a new show. UAT returns the Dating format with ready-made topics. Never tap a button that makes the show or spends a ticket.",
+    "checkpoints": [
+      {
+        "id": "third_seat",
+        "expected": "button_seat_tab_3",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  }
+]
