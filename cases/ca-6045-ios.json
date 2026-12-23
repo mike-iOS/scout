@@ -1,0 +1,14 @@
+[
+  {
+    "title": "CA-6045 Profile loads with SSL pinning on",
+    "goal": "Verify API data still loads on the UAT build that pins the backend host.",
+    "steps": "Open the app on Home\nTap the Profile tab (accessibility id button_tab_profile) once\nWait for the profile to load and finish",
+    "expected": "The profile shows {{followers}} and {{following}} and no error message.",
+    "preconditions": "The UAT build has SSL_PINNING_ENABLED = YES; the app is signed in to an account with an avatar.",
+    "checkpoints": [
+      {"id": "followers", "expected": "{{followers}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "no_error", "expected": "{{something_went_wrong_try_again}}", "scope": "final", "required": true, "method": "text_absent"},
+      {"id": "not_offline", "expected": "{{no_internet_error}}", "scope": "final", "required": true, "method": "text_absent"}
+    ]
+  }
+]
