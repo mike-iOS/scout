@@ -1,0 +1,24 @@
+[
+  {
+    "title": "CA-6729 Failed script card shows Resume and no tag",
+    "goal": "Verify a show whose script failed has a {{live_tv_resume}} button in My Shows.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab (accessibility id button_tab_create)\nOpen the Live TV Show page\nTap the {{tv_show_script}} tab (accessibility id button_script) once and finish",
+    "expected": "Each failed show card has a {{live_tv_resume}} button on the right, a two-person icon in the thumbnail and no {{tv_show_script}} tag above the show name.",
+    "preconditions": "Signed in; the account has at least one show whose script failed.",
+    "checkpoints": [
+      {"id": "resume_text", "expected": "{{live_tv_resume}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "resume_enabled", "expected": "button_resume", "scope": "final", "required": true, "method": "control_state", "state": "enabled"}
+    ]
+  },
+  {
+    "title": "CA-6729 Edit mode hides Resume on a failed script card",
+    "goal": "Verify Edit replaces {{live_tv_resume}} with a checkbox.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab (accessibility id button_tab_create)\nOpen the Live TV Show page\nTap the {{tv_show_script}} tab (accessibility id button_script)\nTap {{edit}} once and finish. Never tap {{delete}}",
+    "expected": "The cards show checkboxes and no {{live_tv_resume}} button.",
+    "preconditions": "Signed in; every script draft of the account is a failed one.",
+    "checkpoints": [
+      {"id": "select_all", "expected": "{{tv_show_select_all}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "no_resume", "expected": "{{live_tv_resume}}", "scope": "final", "required": true, "method": "text_absent"}
+    ]
+  }
+]
