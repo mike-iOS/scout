@@ -1,0 +1,13 @@
+[
+  {
+    "title": "CA-6713 Swipe down after picking an episode shows the previous show",
+    "goal": "Verify that after an episode is picked in the {{tv_show_all_episodes}} sheet, a swipe down opens the show before it in the profile list, not the same episode again.",
+    "steps": "Start on the replay 出会いの場所\nSwipe up once on the chat area to open the replay Avoidant and anxious attachment\nTap the series bar (accessibility id button_all_episodes)\nTap episode 2 in the sheet (accessibility id cell_episode_2) once and wait until 出会いの場所 plays\nSwipe down once with a long drag from under the title to the bottom of the screen, wait 3 seconds and finish",
+    "expected": "The replay マッチングアプリ is on screen, not 出会いの場所.",
+    "preconditions": "UAT, signed in. Opened from the profile Misti (account705357) > Shows, so the replays swipe; the replay 出会いの場所 (How to love, Ep 2/3) is on screen. The profile order is マッチングアプリ, 出会いの場所, Avoidant and anxious attachment. Run with --home ''.",
+    "checkpoints": [
+      {"id": "previous_show", "expected": "マッチングアプリ", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "not_same_episode", "expected": "出会いの場所", "scope": "final", "required": true, "method": "text_absent"}
+    ]
+  }
+]
