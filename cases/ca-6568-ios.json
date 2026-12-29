@@ -1,0 +1,45 @@
+[
+  {
+    "title": "CA-6568 Live subtitle builds up on a black background, name first",
+    "goal": "Verify a live show's subtitle starts with the speaker's name on the same line and shows its words progressively on a black background.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first live show\nWait about 5 seconds until a subtitle shows over the video, then finish",
+    "expected": "The subtitle sits at the video's lower left on a black background, as \"Name: words\" on one line (name not in capitals), two lines at most.",
+    "preconditions": "UAT; the account is signed in and can watch a live show without paying; at least one show with subtitles is live.",
+    "checkpoints": [
+      {"id": "cc_on", "expected": "button_cc", "scope": "final", "required": true, "method": "control_state", "state": "enabled"},
+      {"id": "subtitle_look", "expected": "Over the lower left of the video, a white subtitle on a dark background starts with a speaker name and a colon, followed by words on the same line; two lines at most.", "scope": "final", "required": false, "method": "classification"}
+    ]
+  },
+  {
+    "title": "CA-6568 Live subtitle keeps its look in full screen",
+    "goal": "Verify the full-screen live subtitle uses the same black background, name first, above the title.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first live show\nTap the full screen button (accessibility id button_icon_full_screen)\nWait about 5 seconds until a subtitle shows, then finish",
+    "expected": "Full screen shows the live video with the subtitle on a black background, left-aligned, not covering the title.",
+    "preconditions": "UAT; the account is signed in and can watch a live show without paying; at least one show with subtitles is live.",
+    "checkpoints": [
+      {"id": "full_screen", "expected": "{{tv_show_exit_full_screen}}", "scope": "during_run", "required": true, "method": "text_present"},
+      {"id": "subtitle_look", "expected": "A white subtitle on a dark background starts with a speaker name and a colon; it does not overlap the show title.", "scope": "final", "required": false, "method": "classification"}
+    ]
+  },
+  {
+    "title": "CA-6568 Replay subtitle builds up and survives a pause",
+    "goal": "Verify a replay's subtitle has the black background and name first, and stays while paused.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nOpen an ended show and start its full replay\nWait until a subtitle shows over the video\nTap the video once, then tap the pause button (accessibility id button_pause) and finish",
+    "expected": "The replay is paused with its subtitle still on screen, on a black background, above the control row.",
+    "preconditions": "UAT; the account is signed in; an ended show with a replay and subtitles.",
+    "checkpoints": [
+      {"id": "paused", "expected": "button_play", "scope": "final", "required": true, "method": "control_state", "state": "enabled"},
+      {"id": "subtitle_look", "expected": "A white subtitle on a dark background with a speaker name and a colon first is on the video and does not cover the control row.", "scope": "final", "required": false, "method": "classification"}
+    ]
+  },
+  {
+    "title": "CA-6568 Subtitle language sheet still opens from a live show",
+    "goal": "Verify the subtitle language sheet still opens over the new subtitle.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab in the Home header\nTap the first live show\nTap the more button (accessibility id button_icon_more)\nTap {{tv_show_subtitle_language}} (accessibility id button_subtitle_language) once and finish",
+    "expected": "The {{tv_show_subtitle_language}} sheet opens with the offered languages.",
+    "preconditions": "UAT; the account is signed in and can watch a live show without paying; at least one show with subtitles is live.",
+    "checkpoints": [
+      {"id": "sheet_title", "expected": "{{tv_show_subtitle_language}}", "scope": "final", "required": true, "method": "text_present"}
+    ]
+  }
+]
