@@ -1,0 +1,49 @@
+[
+  {
+    "title": "CA-6712 Dating episode picked in All episodes shows cast and Top 3",
+    "goal": "Verify a Dating episode picked in the {{tv_show_all_episodes}} sheet has its cast line and the Top 3 row, as when opened directly.",
+    "steps": "Open the app on Home\nTap the Search icon at the top of Home\nType 外食と自炊 in the search field (accessibility id textfield_search) and submit\nTap the show 外食と自炊 in the results and wait for its replay\nTap the series bar (accessibility id button_all_episodes)\nTap episode 1 in the sheet (accessibility id cell_episode_1) once\nWait 5 seconds and finish",
+    "expected": "The cast line names Riku & Shiraishi and the Top 3 row shows.",
+    "preconditions": "UAT, signed in; series 恋愛について: episode 3 (外食と自炊) is a free Discussion replay, episode 1 (恋愛心理) a free Dating replay.",
+    "checkpoints": [
+      {
+        "id": "cast",
+        "expected": "Riku & Shiraishi",
+        "scope": "final",
+        "required": true,
+        "method": "text_matches"
+      },
+      {
+        "id": "top3",
+        "expected": "button_top_3_this_week",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      }
+    ]
+  },
+  {
+    "title": "CA-6712 Dating episode picked in All episodes ends with the score",
+    "goal": "Verify the score and the weekly ranking show at the end of a picked Dating episode.",
+    "steps": "Open the app on Home\nTap the Search icon at the top of Home\nType 外食と自炊 in the search field (accessibility id textfield_search) and submit\nTap the show 外食と自炊 in the results and wait for its replay\nTap the series bar (accessibility id button_all_episodes)\nTap episode 1 in the sheet (accessibility id cell_episode_1) once\nWait 5 seconds\nTap the video once and drag its progress bar to the right end\nWait until the replay ends and finish",
+    "expected": "{{tv_show_dating_score}} shows instead of {{tv_show_replay_ended}}.",
+    "preconditions": "UAT, signed in; series 恋愛について: episode 3 (外食と自炊) is a free Discussion replay, episode 1 (恋愛心理) a free Dating replay.",
+    "checkpoints": [
+      {
+        "id": "score",
+        "expected": "{{tv_show_dating_score}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_plain_end",
+        "expected": "{{tv_show_replay_ended}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  }
+]
