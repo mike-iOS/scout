@@ -1,0 +1,15 @@
+[
+  {
+    "title": "CA-6690 Paywall shows the full yen prices",
+    "goal": "Verify both plan cards on the subscription paywall show the whole price with the ¥ sign alone, and the struck reference price on its own line.",
+    "steps": "Tap the Profile tab (accessibility id button_tab_profile)\nTap {{profile_see_plans}} (or {{get_verified}}) once to open the subscription paywall\nWait until the {{certification_tier_standard}} and {{certification_tier_premium}} cards show their prices and finish. Never tap {{paywall_subscribe_now}}",
+    "expected": "The {{certification_tier_premium}} card shows the full price starting with ¥, not cut with an ellipsis, and no price starts with JP¥.",
+    "preconditions": "Signed in to an account with no active badge subscription; the App Store account and the backend price are in JPY.",
+    "checkpoints": [
+      {"id": "premium_card", "expected": "{{certification_tier_premium}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "tax_line", "expected": "{{paywall_tax_included}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "no_jp_prefix", "expected": "JP¥", "scope": "final", "required": true, "method": "text_absent"},
+      {"id": "price_not_cut", "expected": "The Premium price is fully visible, not cut with an ellipsis, and the struck reference price is on the line below it.", "scope": "final", "required": false, "method": "classification"}
+    ]
+  }
+]
