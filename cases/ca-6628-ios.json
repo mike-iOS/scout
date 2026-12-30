@@ -1,0 +1,25 @@
+[
+  {
+    "title": "CA-6628 Drafts tabs and card lines show in full",
+    "goal": "Verify the {{tv_show_entry_status_script_ready}} and {{tv_show_entry_status_video_ready}} tab titles and the show length on a draft card are not cut.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab (accessibility id button_tab_create)\nOpen the Live TV Show page\nTap the {{tv_show_entry_status_video_ready}} tab (accessibility id button_video_ready) once and finish",
+    "expected": "Both tab titles show with no ellipsis; every card's second line ends with the show length in minutes.",
+    "preconditions": "Signed in; the account has at least one video draft.",
+    "checkpoints": [
+      {"id": "script_tab", "expected": "{{tv_show_entry_status_script_ready}}", "scope": "final", "required": true, "method": "text_present"},
+      {"id": "video_tab", "expected": "button_video_ready", "scope": "final", "required": true, "method": "control_state", "state": "checked"},
+      {"id": "not_cut", "expected": "No tab title ends with an ellipsis and each card's second line ends with a length in minutes", "scope": "final", "required": false, "method": "classification"}
+    ]
+  },
+  {
+    "title": "CA-6628 Setup footer title shows in full",
+    "goal": "Verify the setup footer button shows its whole title.",
+    "steps": "Open the app on Home\nTap the {{create}} (+) tab (accessibility id button_tab_create)\nOpen the Live TV Show page\nTap the create-show button (accessibility id button_set_up_tv_show)\nTap the footer button (accessibility id button_setup_next) once to confirm the format and finish",
+    "expected": "The footer button reads {{tv_show_pick_a_main_topic}} or {{tv_show_pick_a_mini_topic}} with no ellipsis.",
+    "preconditions": "Signed in.",
+    "checkpoints": [
+      {"id": "footer_not_cut", "expected": "The footer button title has no ellipsis", "scope": "final", "required": false, "method": "classification"},
+      {"id": "footer_disabled", "expected": "button_setup_next", "scope": "final", "required": true, "method": "control_state", "state": "disabled"}
+    ]
+  }
+]
