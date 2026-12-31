@@ -2,9 +2,9 @@
   {
     "title": "CA-6379 Replay shows comments, hearts and the input",
     "goal": "Verify a member show's replay has the chat with an input and a heart button instead of the note.",
-    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab at the top\nScroll down once until {{tv_show_last_week}} shows and tap it\nTap the poster ranked 2, then tap {{tv_show_watch_replay}}. If a sheet asks for tickets, never pay: finish\nWait 5 seconds for the replay and its comments and finish. Never type or send anything",
+    "steps": "Start on the replay of the show CA-6574 Dating (Live TV page, {{tv_show_last_week}}, its poster, {{tv_show_watch_replay}}); it is already open, never leave it\nFinish at once. Never type or send anything",
     "expected": "Under the video: title, cast, a heart icon with a count, then {{tv_show_dashboard_live_chat}} with comments and a field \"{{livestream_say_something}}\" with a heart button beside it.",
-    "preconditions": "Signed in as a viewer; a past show with a ready replay is reachable from a profile.",
+    "preconditions": "Signed in as another account than the show's, or a guest; the replay of CA-6574 Dating is open.",
     "checkpoints": [
       {
         "id": "chat_title",
@@ -33,9 +33,9 @@
   {
     "title": "CA-6379 Tapping a comment in a replay opens Reply and Report",
     "goal": "Verify a viewer gets the live show's comment menu in a replay.",
-    "steps": "Open the app on Home\nOpen the profile of an account with past Live TV shows and tap a past show whose replay has comments of other people\nTap one comment bubble of another person that is not a ticket line (accessibility id button_comment) once and finish. Never tap {{report}}",
+    "steps": "Start on the replay of the show CA-6574 Dating (Live TV page, {{tv_show_last_week}}, its poster, {{tv_show_watch_replay}}); it is already open, never leave it\nTap one comment bubble (accessibility id button_comment) once and finish. Never tap {{report}}",
     "expected": "The menu shows {{tv_show_reply}} and {{report}}.",
-    "preconditions": "Signed in as a viewer; the replay has a comment of another person.",
+    "preconditions": "Signed in as another account than the show's, or a guest; the replay of CA-6574 Dating is open.",
     "checkpoints": [
       {
         "id": "reply",
@@ -56,9 +56,9 @@
   {
     "title": "CA-6379 Full screen replay has the chat beside the video",
     "goal": "Verify full screen opens with the chat panel, its input and the {{tv_show_hide_chat}} button.",
-    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab at the top\nScroll down once until {{tv_show_last_week}} shows and tap it\nTap the poster ranked 2, then tap {{tv_show_watch_replay}}. If a sheet asks for tickets, never pay: finish\nTap the video once to show its controls, then tap the full screen button (accessibility id button_icon_full_screen) and finish",
+    "steps": "Start on the replay of the show CA-6574 Dating (Live TV page, {{tv_show_last_week}}, its poster, {{tv_show_watch_replay}}); it is already open, never leave it\nTap the video once to show its controls, then tap the full screen button (accessibility id button_icon_full_screen) and finish",
     "expected": "The video is on the left; the {{tv_show_dashboard_live_chat}} panel with the input is on the right and does not cover the video.",
-    "preconditions": "Signed in as a viewer; a past show with a ready replay is reachable from a profile.",
+    "preconditions": "Signed in as another account than the show's, or a guest; the replay of CA-6574 Dating is open.",
     "checkpoints": [
       {
         "id": "chat_title",
@@ -80,9 +80,9 @@
   {
     "title": "CA-6379 Hide chat gives the video the whole screen",
     "goal": "Verify {{tv_show_hide_chat}} removes the whole panel and turns into {{tv_show_show_chat}}.",
-    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab at the top\nScroll down once until {{tv_show_last_week}} shows and tap it\nTap the poster ranked 2, then tap {{tv_show_watch_replay}}. If a sheet asks for tickets, never pay: finish\nTap the video once to show its controls, then tap the full screen button (accessibility id button_icon_full_screen)\nTap {{tv_show_hide_chat}} (accessibility id button_hide_chat) once and finish at once, while the controls still show",
+    "steps": "Start on the replay of the show CA-6574 Dating (Live TV page, {{tv_show_last_week}}, its poster, {{tv_show_watch_replay}}); it is already open, never leave it\nTap the video once to show its controls, then tap the full screen button (accessibility id button_icon_full_screen)\nTap {{tv_show_hide_chat}} (accessibility id button_hide_chat) once and finish at once, while the controls still show",
     "expected": "The video fills the screen; there is no chat title, input or heart button; the button reads {{tv_show_show_chat}}.",
-    "preconditions": "Signed in as a viewer; a past show with a ready replay is reachable from a profile.",
+    "preconditions": "Signed in as another account than the show's, or a guest; the replay of CA-6574 Dating is open.",
     "checkpoints": [
       {
         "id": "no_chat",
