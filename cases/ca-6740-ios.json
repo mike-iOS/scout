@@ -1,0 +1,104 @@
+[
+  {
+    "title": "CA-6740 1a Switch Home to Sound",
+    "goal": "Verify Home turns to the Sound tab, which the app then remembers.",
+    "steps": "Start on Home\nTap the Sound tab in Home's header (accessibility id button_sound) once and finish",
+    "expected": "The Sound header tab is selected.",
+    "preconditions": "Home is open on another header tab.",
+    "checkpoints": [
+      {
+        "id": "sound_selected",
+        "expected": "button_sound",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  },
+  {
+    "title": "CA-6740 1b Reopened Home is on Sound",
+    "goal": "Verify the relaunched app opens Home on Sound, the last tab viewed.",
+    "steps": "The app was just killed and relaunched; look at Home's header and finish at once. Never tap a header tab",
+    "expected": "The Sound header tab is already selected.",
+    "preconditions": "Case 1a ran just before, then the app was killed and relaunched.",
+    "checkpoints": [
+      {
+        "id": "sound_selected",
+        "expected": "button_sound",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  },
+  {
+    "title": "CA-6740 2a Switch Home to Live TV show",
+    "goal": "Verify Home turns to the Live TV show tab, which the app then remembers.",
+    "steps": "Start on Home\nTap the Live TV show tab in Home's header (accessibility id button_live_tv_show) once and finish",
+    "expected": "The Live TV show header tab is selected.",
+    "preconditions": "Home is open on another header tab.",
+    "checkpoints": [
+      {
+        "id": "live_selected",
+        "expected": "button_live_tv_show",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  },
+  {
+    "title": "CA-6740 2b Reopened Home is on Live TV show",
+    "goal": "Verify the relaunched app opens Home on Live TV show, the last tab viewed.",
+    "steps": "The app was just killed and relaunched; look at Home's header and finish at once. Never tap a header tab",
+    "expected": "The Live TV show header tab is already selected.",
+    "preconditions": "Case 2a ran just before, then the app was killed and relaunched.",
+    "checkpoints": [
+      {
+        "id": "live_selected",
+        "expected": "button_live_tv_show",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  },
+  {
+    "title": "CA-6740 3a Switch Home to Short videos",
+    "goal": "Verify Home turns to the Short videos tab, which the app then remembers.",
+    "steps": "Start on Home\nTap the Short videos tab in Home's header (accessibility id button_short_videos) once and finish",
+    "expected": "The Short videos header tab is selected.",
+    "preconditions": "Home is open on another header tab.",
+    "checkpoints": [
+      {
+        "id": "short_selected",
+        "expected": "button_short_videos",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  },
+  {
+    "title": "CA-6740 3b Reopened Home is on Short videos",
+    "goal": "Verify the relaunched app opens Home on Short videos, the last tab viewed.",
+    "steps": "The app was just killed and relaunched; look at Home's header and finish at once. Never tap a header tab",
+    "expected": "The Short videos header tab is already selected.",
+    "preconditions": "Case 3a ran just before, then the app was killed and relaunched.",
+    "checkpoints": [
+      {
+        "id": "short_selected",
+        "expected": "button_short_videos",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "checked"
+      }
+    ]
+  }
+]
