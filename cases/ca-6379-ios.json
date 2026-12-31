@@ -1,0 +1,172 @@
+[
+  {
+    "title": "CA-6379 Replay shows comments, hearts and the input",
+    "goal": "Verify a member show's replay has the chat with an input and a heart button instead of the note.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab at the top\nScroll down once until {{tv_show_last_week}} shows and tap it\nTap the poster ranked 2, then tap {{tv_show_watch_replay}}. If a sheet asks for tickets, never pay: finish\nWait 5 seconds for the replay and its comments and finish. Never type or send anything",
+    "expected": "Under the video: title, cast, a heart icon with a count, then {{tv_show_dashboard_live_chat}} with comments and a field \"{{livestream_say_something}}\" with a heart button beside it.",
+    "preconditions": "Signed in as a viewer; a past show with a ready replay is reachable from a profile.",
+    "checkpoints": [
+      {
+        "id": "chat_title",
+        "expected": "{{tv_show_dashboard_live_chat}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "heart_enabled",
+        "expected": "button_icon_heart",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      },
+      {
+        "id": "no_note",
+        "expected": "{{tv_show_replay_comments_note}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6379 Tapping a comment in a replay opens Reply and Report",
+    "goal": "Verify a viewer gets the live show's comment menu in a replay.",
+    "steps": "Open the app on Home\nOpen the profile of an account with past Live TV shows and tap a past show whose replay has comments of other people\nTap one comment bubble of another person that is not a ticket line (accessibility id button_comment) once and finish. Never tap {{report}}",
+    "expected": "The menu shows {{tv_show_reply}} and {{report}}.",
+    "preconditions": "Signed in as a viewer; the replay has a comment of another person.",
+    "checkpoints": [
+      {
+        "id": "reply",
+        "expected": "{{tv_show_reply}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "report",
+        "expected": "{{report}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-6379 Full screen replay has the chat beside the video",
+    "goal": "Verify full screen opens with the chat panel, its input and the {{tv_show_hide_chat}} button.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab at the top\nScroll down once until {{tv_show_last_week}} shows and tap it\nTap the poster ranked 2, then tap {{tv_show_watch_replay}}. If a sheet asks for tickets, never pay: finish\nTap the video once to show its controls, then tap the full screen button (accessibility id button_icon_full_screen) and finish",
+    "expected": "The video is on the left; the {{tv_show_dashboard_live_chat}} panel with the input is on the right and does not cover the video.",
+    "preconditions": "Signed in as a viewer; a past show with a ready replay is reachable from a profile.",
+    "checkpoints": [
+      {
+        "id": "chat_title",
+        "expected": "{{tv_show_dashboard_live_chat}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "heart_enabled",
+        "expected": "button_icon_heart",
+        "scope": "final",
+        "required": true,
+        "method": "control_state",
+        "state": "enabled"
+      }
+    ]
+  },
+  {
+    "title": "CA-6379 Hide chat gives the video the whole screen",
+    "goal": "Verify {{tv_show_hide_chat}} removes the whole panel and turns into {{tv_show_show_chat}}.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab at the top\nScroll down once until {{tv_show_last_week}} shows and tap it\nTap the poster ranked 2, then tap {{tv_show_watch_replay}}. If a sheet asks for tickets, never pay: finish\nTap the video once to show its controls, then tap the full screen button (accessibility id button_icon_full_screen)\nTap {{tv_show_hide_chat}} (accessibility id button_hide_chat) once and finish at once, while the controls still show",
+    "expected": "The video fills the screen; there is no chat title, input or heart button; the button reads {{tv_show_show_chat}}.",
+    "preconditions": "Signed in as a viewer; a past show with a ready replay is reachable from a profile.",
+    "checkpoints": [
+      {
+        "id": "no_chat",
+        "expected": "{{tv_show_dashboard_live_chat}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      },
+      {
+        "id": "no_input",
+        "expected": "{{livestream_say_something}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6379 Creator gets Hide and Block on a viewer's comment",
+    "goal": "Verify the creator watching their own replay can open the moderation menu.",
+    "steps": "Open the app on Home\nTap the Profile tab (accessibility id button_tab_profile)\nTap the {{tv_show_shows_tab}} tab, then tap the tile named CA-6574 Dating, never its scissors button\nWait for the comments, then tap the more button (accessibility id button_icon_more) to the right of one comment bubble, not the one on the video, once and finish. Never tap the hide or block rows",
+    "expected": "The menu shows {{tv_show_dashboard_hide_comment}}, a Block row with the person's name and {{cancel}}.",
+    "preconditions": "Signed in and acting as the account that owns the show; its replay has a comment of another person.",
+    "checkpoints": [
+      {
+        "id": "hide_row",
+        "expected": "{{tv_show_dashboard_hide_comment}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "cancel_row",
+        "expected": "{{cancel}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      }
+    ]
+  },
+  {
+    "title": "CA-6379 Creator's input reads Comment as host and has no heart",
+    "goal": "Verify the creator's replay has the host input and no heart button.",
+    "steps": "Open the app on Home\nTap the Profile tab (accessibility id button_tab_profile)\nTap the {{tv_show_shows_tab}} tab, then tap the tile named CA-6574 Dating, never its scissors button\nWait 5 seconds and finish. Never type or send anything",
+    "expected": "The field reads \"{{tv_show_replay_comment_as_host}}\" with the account's picture before it and no heart button after it.",
+    "preconditions": "Signed in and acting as the account that owns the show.",
+    "checkpoints": [
+      {
+        "id": "host_input",
+        "expected": "{{tv_show_replay_comment_as_host}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_present"
+      },
+      {
+        "id": "no_viewer_input",
+        "expected": "{{livestream_say_something}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  },
+  {
+    "title": "CA-6379 Live TV recording player stays without a chat",
+    "goal": "Verify a recording from the Live TV tab still opens the plain player.",
+    "steps": "Open the app on Home\nTap the {{tv_show_live_tv_show}} tab at the top\nTap the show under Continue watching and wait 5 seconds, then finish",
+    "expected": "The player shows the video with its own controls and no chat, input or heart button.",
+    "preconditions": "Signed in; the Live TV page lists at least one recorded show.",
+    "checkpoints": [
+      {
+        "id": "no_chat",
+        "expected": "{{tv_show_dashboard_live_chat}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      },
+      {
+        "id": "no_input",
+        "expected": "{{livestream_say_something}}",
+        "scope": "final",
+        "required": true,
+        "method": "text_absent"
+      }
+    ]
+  }
+]
